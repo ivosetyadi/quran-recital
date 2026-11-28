@@ -39,15 +39,76 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* clears the fixed control bar so the frame's bottom edge stays visible;
+     safe-area insets keep content out from under the Android status/nav bars
+     (the Tauri activity calls enableEdgeToEdge, so the WebView draws edge-to-edge) */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 .stage {
+  position: relative;
+  isolation: isolate;   /* own stacking context so the frame pseudo-elements can sit behind content */
   width: 100%;
   max-width: 820px;
   flex: 1;
-  padding: 24px 22px 150px;
+  /* padding keeps the content clear of the frame's inner rule (inset 22px);
+     the fixed control bar is cleared by body's bottom padding */
+  padding: 52px 40px 56px;
   display: flex;
   flex-direction: column;
+}
+
+/* ---- ornamental frame around the stage (Quran-print style, CSS-only) ---- */
+/* outer band: an engraved gold double rule drawn with a gradient border,
+   so there is no image asset to load or slice */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  z-index: -1;          /* behind the stage content */
+  pointer-events: none;
+  border-radius: 4px;
+  background:
+    linear-gradient(#061319, #061319) padding-box,
+    linear-gradient(135deg, #ffcf4d 0%, #b8862b 22%, #ffcf4d 46%, #8f6a1c 70%, #ffcf4d 100%) border-box;
+  border: 2px solid transparent;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.55), 0 0 26px rgba(255,207,77,.12);
+}
+/* thin inner gold rule with a diamond at each corner */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  z-index: -1;          /* behind the stage content */
+  pointer-events: none;
+  border: 1px solid rgba(255,207,77,.26);
+  border-radius: 2px;
+  background:
+    radial-gradient(circle at 0 0, rgba(255,207,77,.62) 2.2px, transparent 2.6px),
+    radial-gradient(circle at 100% 0, rgba(255,207,77,.62) 2.2px, transparent 2.6px),
+    radial-gradient(circle at 0 100%, rgba(255,207,77,.62) 2.2px, transparent 2.6px),
+    radial-gradient(circle at 100% 100%, rgba(255,207,77,.62) 2.2px, transparent 2.6px);
+}
+
+/* small star above the surah title, and a dotted rule above the credit */
+.header::before {
+  content: "✦";
+  display: block;
+  color: var(--gold);
+  opacity: .75;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.credit::before {
+  content: "✦ ✦ ✦";
+  display: block;
+  color: rgba(255,207,77,.35);
+  font-size: 10px;
+  letter-spacing: 6px;
+  margin-bottom: 12px;
 }
 
 .topbar {
@@ -55,7 +116,9 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 28px;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(255,207,77,.26);
 }
 .brand { font-size: 15px; letter-spacing: 1px; color: #9fb9c2; text-transform: uppercase; }
 .picker { display: flex; gap: 8px; align-items: center; position: relative; }
@@ -177,7 +240,11 @@ body {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  padding: 16px;
+  /* extra bottom padding lifts the rounded buttons clear of the Android nav bar
+     (gesture pill / 3-button bar) now that the WebView is edge-to-edge */
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(16px + env(safe-area-inset-left, 0px));
+  padding-right: calc(16px + env(safe-area-inset-right, 0px));
   background: linear-gradient(to top, #061319 60%, transparent);
   flex-wrap: wrap;
 }
@@ -250,4 +317,28 @@ body {
   .mode option, .speed option { padding: 6px 10px; border-radius: 6px; }
   .mode option:hover, .speed option:hover { background: rgba(255,207,77,0.15); }
   .mode option:checked, .speed option:checked { background: rgba(255,207,77,0.22); color: var(--gold); }
+}
+
+/* ---- narrow screens: keep the frame tidy, no horizontal overflow ---- */
+@media (max-width: 520px) {
+  body { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
+  .stage { padding: 38px 24px 42px; }
+  .stage::before { inset: 6px; }
+  .stage::after { inset: 17px; }
+  .topbar { flex-wrap: wrap; justify-content: center; row-gap: 10px; margin-bottom: 22px; }
+  .brand { font-size: 13px; letter-spacing: .5px; }
+  .picker { max-width: 100%; }
+  .surah-search { width: 170px; }
+  .verse { gap: 22px 12px; }
+  /* controls wrap to two rows here — tighten them, keeping the safe-area lift */
+  .controls {
+    gap: 6px;
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    padding-left: calc(10px + env(safe-area-inset-left, 0px));
+    padding-right: calc(10px + env(safe-area-inset-right, 0px));
+  }
+  .controls button { width: 42px; height: 42px; font-size: 16px; }
+  .controls button.play { width: 50px; height: 50px; font-size: 20px; }
+  .ayah-select { min-width: 56px; }
+  .speed, .mode { padding: 4px 5px; font-size: 11px; }
 }
