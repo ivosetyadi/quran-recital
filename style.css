@@ -277,7 +277,11 @@ body {
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.ayah-select { min-width: 72px; text-align: center; text-align-last: center; }
+.ayah-select { min-width: 78px; text-align: center; text-align-last: center; }
+/* ayah picker sits beside the surah combo in the topbar — match the combo's
+   font, padding and height so the two read as one control group.
+   Scoped to .picker so it also beats the compact .mode rule on narrow screens. */
+.picker .ayah-select { font-size: 15px; padding: 8px 12px; height: 35px; }
 
 /* subtle visitor counter → links to stats page */
 .visit-counter {
@@ -341,6 +345,6 @@ body {
   }
   .controls button { width: 42px; height: 42px; font-size: 16px; }
   .controls button.play { width: 50px; height: 50px; font-size: 20px; }
-  .ayah-select { min-width: 56px; }
+  .ayah-select { min-width: 78px; }
   .speed, .mode { padding: 4px 5px; font-size: 11px; }
 }
