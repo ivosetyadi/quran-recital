@@ -121,7 +121,9 @@ body {
   border-bottom: 1px solid rgba(255,207,77,.26);
 }
 .brand { font-size: 15px; letter-spacing: 1px; color: #9fb9c2; text-transform: uppercase; }
-.picker { display: flex; gap: 8px; align-items: center; position: relative; }
+.picker { display: flex; gap: 8px; align-items: center; }
+/* anchor for the absolutely-positioned surah popup (sits below the input only) */
+.surah-wrap { position: relative; }
 /* custom surah combobox popup (themed; native datalist can't be styled) */
 .combo-pop {
   position: absolute; top: calc(100% + 6px); right: 0; z-index: 60;
@@ -157,11 +159,11 @@ body {
   font-size: 15px;
 }
 
-.tagline { text-align: center; font-size: 13px; line-height: 1.5; color: #8fa8b1; max-width: 640px; margin: 0 auto 6px; }
+.tagline { text-align: center; font-size: 13px; line-height: 1.5; color: #8fa8b1; max-width: 640px; margin: 16px auto 8px; }
 .tagline strong { color: var(--gold); }
 .tagline .id { color: #6d868f; }
 
-.opts { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 13px; color: #9fb9c2; flex-wrap: wrap; }
+.opts { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 0; font-size: 13px; color: #9fb9c2; flex-wrap: wrap; }
 .opts .chk { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .opts select { font-size: 13px; padding: 5px 8px; }
 .opts select:disabled { opacity: .5; }
@@ -224,7 +226,7 @@ body {
 .verse.tajweed .ar rule.qalqalah { color: var(--tj-qalqalah); }
 .verse.tajweed .ar rule.iqlab, .verse.tajweed .ar rule.idgham_shafawi, .verse.tajweed .ar rule.idgham_mutajanisayn, .verse.tajweed .ar rule.idgham_mutaqaribayn { color: var(--tj-iqlab); }
 
-.legend { display: flex; flex-wrap: wrap; gap: 7px 14px; justify-content: center; margin: 0 0 14px; font-size: 12px; color: #cdd9dd; }
+.legend { display: flex; flex-wrap: wrap; gap: 7px 14px; justify-content: center; margin: 12px 0 0; font-size: 12px; color: #cdd9dd; }
 .legend[hidden] { display: none; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }

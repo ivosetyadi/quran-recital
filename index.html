@@ -13,24 +13,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <main class="stage" id="stage">
     <div class="topbar">
       <div class="brand">Quran Recital · Slow Step</div>
       <div class="picker">
-        <input id="surahSearch" class="surah-search" placeholder="Surah…" aria-label="Choose surah" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="surahListbox" aria-autocomplete="list" />
-        <ul id="surahListbox" class="combo-pop" role="listbox" hidden></ul>
+        <div class="surah-wrap">
+          <input id="surahSearch" class="surah-search" placeholder="Surah…" aria-label="Choose surah" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="surahListbox" aria-autocomplete="list" />
+          <ul id="surahListbox" class="combo-pop" role="listbox" hidden></ul>
+        </div>
+        <select id="ayahSelect" class="mode ayah-select" aria-label="Choose ayah" title="Go to ayah"></select>
       </div>
     </div>
-    <p class="tagline">Recited <strong>slowly</strong>, word by word — Arabic, transliteration &amp; meaning in sync. For beginners &amp; memorization.</p>
-    <div class="opts">
-      <label class="chk"><input type="checkbox" id="extraToggle" /> extra translation</label>
-      <select id="extraLang" class="mode" aria-label="Extra translation language" disabled></select>
-      <label class="chk"><input type="checkbox" id="tajToggle" /> tajweed colors</label>
-    </div>
-    <div class="legend" id="tajLegend" hidden></div>
 
     <div class="header" id="header">
       <div class="header-ar" id="headerAr"></div>
@@ -40,13 +36,20 @@
     <div class="verse" id="verse" dir="rtl"></div>
 
     <div class="credit" id="credit"></div>
+
+    <p class="tagline">Recited <strong>slowly</strong>, word by word — Arabic, transliteration &amp; meaning in sync. For beginners &amp; memorization.</p>
+    <div class="opts">
+      <label class="chk"><input type="checkbox" id="extraToggle" /> extra translation</label>
+      <select id="extraLang" class="mode" aria-label="Extra translation language" disabled></select>
+      <label class="chk"><input type="checkbox" id="tajToggle" /> tajweed colors</label>
+    </div>
+    <div class="legend" id="tajLegend" hidden></div>
   </main>
 
   <div class="controls">
     <button id="prevBtn" title="Previous ayah" aria-label="Previous">⏮</button>
     <button id="playBtn" class="play" title="Play / Pause" aria-label="Play">▶</button>
     <button id="nextBtn" title="Next ayah" aria-label="Next">⏭</button>
-    <select id="ayahSelect" class="mode ayah-select" aria-label="Choose ayah" title="Go to ayah"></select>
     <select id="playMode" class="mode" aria-label="Playback mode">
       <option value="advance" selected>Continuous</option>
       <option value="repeat-ayah">Repeat ayah</option>
